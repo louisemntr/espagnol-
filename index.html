@@ -28,6 +28,7 @@ button{font:inherit;cursor:pointer}
 input{width:100%;box-sizing:border-box;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--fg)}
 .fb{border-radius:16px;padding:14px 16px;margin-top:14px}.fb.ok{background:var(--okbg)}.fb.ko{background:var(--kobg)}.fb p{margin:6px 0}
 .row{display:flex;gap:8px}.row>*{flex:1}input[type=time]{width:auto}button:disabled{opacity:.4}
+.wk{display:flex;gap:6px;align-items:flex-end;height:64px;margin:8px 0}.wk div{flex:1;text-align:center}.wk i{display:block;background:var(--ok);border-radius:4px}.wk small{color:var(--mut)}select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px}
 </style></head><body><div id="app"></div>
 <script>
 const I=[],LV=["","Débutant (A1)","Élémentaire (A2)","Intermédiaire (B1)"];
@@ -76,13 +77,23 @@ B("d15","Clinique",3,"Il faut prendre rendez-vous.","hay que pedir cita",["una",
 T("d16","Dentaire",3,"Je me brosse les dents trois fois par jour.",["me cepillo los dientes tres veces al día","me lavo los dientes tres veces al día"],"Cepillarse est réfléchi : me cepillo. Parties du corps : article (los dientes). Fois = veces.",[[/mis dientes/,"Parties du corps : article (los dientes), pas mis."]]);
 Q("d17","Clinique",3,"Que dit le dentiste : « Tendremos que hacerle una endodoncia » ?",["Nous devrons vous faire un traitement de canal","Nous devrons faire une extraction","Nous avons fait un traitement de canal"],0,"Endodoncia = traitement de canal. Tendremos que = nous devrons ; le = à vous.");
 Q("d18","Clinique",3,"Que veut dire « Me sangra la encía al cepillarme » ?",["Ma gencive saigne quand je me brosse les dents","Je saigne après avoir mangé","Ma gencive est enflée quand je mange"],0,"Sangrar = saigner. La gencive est le sujet (comme doler). Al cepillarme = en me brossant.");
+const D=(id,l,au,p,o,w)=>{Q(id,"Compréhension",l,p,o,0,"📝 « "+au+" » — "+w);I[I.length-1].au=au};
+D("k1",1,"Buenos días. ¿Qué desea? Quisiera dos kilos de naranjas, por favor. ¿Algo más? No, nada más. ¿Cuánto es?","Que veut acheter la cliente ?",["Deux kilos d’oranges","Deux kilos de pommes","Un kilo d’oranges"],"dos kilos de naranjas = deux kilos d’oranges. ¿Algo más? = autre chose ?");
+D("k2",1,"Perdone, ¿dónde está la farmacia? Siga recto y gire a la derecha. Está al lado del banco.","Où est la pharmacie ?",["Tout droit puis à droite, à côté de la banque","À gauche, en face de la banque","Tout droit, à côté de la gare"],"siga recto = continuez tout droit ; gire a la derecha = tournez à droite ; al lado de = à côté de.");
+D("k3",1,"Hola, me llamo Marta. Tengo veinte años y vivo en Málaga. Estudio medicina.","Que fait Marta ?",["Elle étudie la médecine à Málaga","Elle travaille à Málaga","Elle étudie à Madrid"],"estudio medicina = j’étudie la médecine ; vivo en Málaga = j’habite à Málaga.");
+D("k4",2,"Buenas tardes. Tengo cita a las cinco con el doctor López. Muy bien, siéntese, por favor. Enseguida le atiende.","À quelle heure est le rendez-vous ?",["À cinq heures","À trois heures","À sept heures"],"a las cinco = à cinq heures ; enseguida le atiende = il vous reçoit tout de suite.");
+D("k5",2,"Me duele mucho esta muela desde hace dos días. Vamos a hacerle una radiografía para ver qué pasa.","Depuis quand le patient a-t-il mal ?",["Depuis deux jours","Depuis deux semaines","Depuis hier"],"desde hace dos días = depuis deux jours ; vamos a hacerle una radiografía = nous allons vous faire une radio.");
+D("k6",2,"Hoy no tengo clase. Voy a ir a la playa con mis amigas y después vamos a cenar en un restaurante.","Que va-t-elle faire après la plage ?",["Dîner au restaurant","Aller en cours","Rentrer dormir"],"después = après ; vamos a cenar = nous allons dîner (futur proche).");
+[["la pharmacie","la farmacia"],["le médecin","el médico"],["l’hôpital","el hospital"],["la rue","la calle"],["la gare","la estación"],["l’arrêt de bus","la parada de autobús"],["le supermarché","el supermercado"],["le pain","el pan"],["le lait","la leche"],["l’eau","el agua"],["le fromage","el queso"],["la viande","la carne"],["le poisson","el pescado"],["la clé","la llave"],["le portable","el móvil"],["l’appartement","el piso"],["le loyer","el alquiler"],["la faculté","la facultad"],["le cours","la clase"],["l’examen","el examen"],["la monnaie","el cambio"],["l’addition","la cuenta"],["la carte bancaire","la tarjeta"],["le rendez-vous","la cita"],["le patient","el paciente"],["la dent","el diente"],["la douleur","el dolor"],["la seringue","la jeringuilla"],["le masque","la mascarilla"],["les gants","los guantes"],["le cabinet","la consulta"],["l’ordonnance","la receta"],["le médicament","el medicamento"],["la facture","la factura"]].forEach(([f,e],k)=>T("v"+k,"Vocabulaire",k<24?1:2,`Comment dit-on « ${f} » ?`,[e,e.replace(/^(el|la|los|las) /,"")],`« ${f} » = ${e}. Retiens le mot avec son article : c’est lui qui te donne le genre.`,[]));
+const PR=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"],PS=["yo","tú","él","nosotros","vosotros","ellos"];
+[["ser","être","soy eres es somos sois son"],["estar","être (état, lieu)","estoy estás está estamos estáis están"],["tener","avoir","tengo tienes tiene tenemos tenéis tienen"],["ir","aller","voy vas va vamos vais van"],["vivir","vivre","vivo vives vive vivimos vivís viven"],["comer","manger","como comes come comemos coméis comen"],["hablar","parler","hablo hablas habla hablamos habláis hablan"],["hacer","faire","hago haces hace hacemos hacéis hacen"],["querer","vouloir","quiero quieres quiere queremos queréis quieren"],["poder","pouvoir","puedo puedes puede podemos podéis pueden"],["necesitar","avoir besoin","necesito necesitas necesita necesitamos necesitáis necesitan"]].forEach(([v,fr,s])=>{const f=s.split(" ");f.forEach((x,j)=>T("c"+v+j,"Conjugaison",["ser","estar","tener","ir","vivir","comer","hablar"].includes(v)&&j<3?1:2,`Présent de « ${v} » (${fr}) : ${PR[j]} ___`,[x,PS[j]+" "+x],`${v} → ${f.join(", ")}.`,[]))});
 const TEST=["q1","b1","q3","q4","q6","q8","b5","q10","q11","b7"];
 [["pommes","manzanas","las"],["oranges","naranjas","las"],["pommes de terre","patatas","las"],["carottes","zanahorias","las"],["fraises","fresas","las"],["tomates","tomates","los"],["poivrons","pimientos","los"],["champignons","champiñones","los"],["bananes","plátanos","los"],["œufs","huevos","los"]].forEach(([f,e,a],k)=>{
  T("g1"+k,"Courses",1,`Je voudrais un kilo de ${f}, s’il vous plaît.`,[`quisiera un kilo de ${e} por favor`,`quiero un kilo de ${e} por favor`],"Quisiera = je voudrais (poli). Après une quantité on met « de ».",[[/kilo (?!de)/,"Il manque « de » après la quantité : un kilo de…"]]);
  T("g2"+k,"Courses",1,`Combien coûtent les ${f} ?`,[`cuánto cuestan ${a} ${e}`],`Plusieurs produits → cuestan (pluriel). Ici l’article est « ${a} » : ${a} ${e}.`,[[/cuesta\b/,"Les produits sont pluriels : cuestan."]])});
 const K="esp1",$=document.getElementById("app"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;let S,V={};
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-S=Object.assign({lvl:0,streak:0,last:"",xp:0,miss:{},ok:{},tag:{},hist:[],rem:{on:false,t:"19:00",msg:""}},S||{});
+S=Object.assign({lvl:0,streak:0,last:"",xp:0,miss:{},ok:{},tag:{},hist:[],rem:{on:false,t:"19:00",msg:""},box:{},due:{},log:{},freeze:1,goal:20},S||{});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const day=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const yest=()=>day(new Date(Date.now()-864e5));
@@ -93,17 +104,29 @@ const bare=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
 const model=it=>it.t==="b"?it.a:it.t==="t"?it.a[0]:it.o[it.c];
 function say(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=r||.85;speechSynthesis.speak(u)}catch(e){}}
-function pick(n,mode){const e=mode==="e";let out=[],pool=I.filter(i=>(mode!=="d"||/Dentaire|Clinique/.test(i.tag))&&i.l<=(e?3:S.lvl+(mode==="d"?1:0))&&(e?(S.miss[i.id]||0)>0:mode==="x"||mode==="d"||i.t!=="q")).map(i=>({i,w:Math.max(.3,(i.l===S.lvl?2:1)+4*(S.miss[i.id]||0)+2*(S.tag[i.tag]||0)-Math.min(2,S.ok[i.id]||0))}));
+const NN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const TG={d:/Dentaire|Clinique/,v:/Vocabulaire/,c:/Conjugaison/,k:/Compréhension/};
+function srs(it,ok){const b=ok?Math.min(5,(S.box[it.id]||0)+1):0;S.box[it.id]=b;S.due[it.id]=NN()+[0,1,2,4,8,16][b];S.log[day()]=(S.log[day()]||0)+1}
+function nb(){const l=I.filter(i=>(S.miss[i.id]||0)>0);$.innerHTML=`<div class="top"><button class="x" onclick="home()">✕</button><h2 style="margin:0">📓 Carnet d’erreurs</h2></div>`+(l.length?l.map(i=>`<div class="card"><b>${i.p}</b><br>→ <b>${esc(model(i))}</b><p class="mut">${i.w}</p><button class="alt" onclick="say(model(I[${I.indexOf(i)}]))">🔊 Écouter</button></div>`).join(""):`<div class="card">Aucune erreur en cours 🎉</div>`)}
+function pick(n,mode){const N=NN(),e=mode==="e",lo=mode==="l"||mode==="o",rx=TG[mode];let out=[],pool=I.filter(i=>{if(rx&&!rx.test(i.tag))return false;if(mode==="r")return S.due[i.id]<=N;if(e)return(S.miss[i.id]||0)>0;if(i.l>S.lvl+(rx?1:0))return false;if(lo)return i.t!=="q"&&i.tag!=="Conjugaison";return true}).map(i=>{const d=S.due[i.id];return{i,w:Math.max(.3,(i.l===S.lvl?2:1)+4*(S.miss[i.id]||0)+2*(S.tag[i.tag]||0)-Math.min(2,S.ok[i.id]||0)+(d<=N?5:0))*(d>N?.3:1)}});
  while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((a,x)=>a+x.w,0),k=0;while(k<pool.length-1&&(r-=pool[k].w)>0)k++;out.push(pool.splice(k,1)[0].i)}
- return out.map(i=>{const r=Math.random();return{it:i,m:i.t==="q"?"n":mode==="l"||mode==="o"?mode:mode==="x"||mode==="d"?(r<.6?"n":r<.8?"l":"o"):"n"}})}
-function home(){const st=(S.last===day()||S.last===yest())?S.streak:0,ne=Object.values(S.miss).filter(v=>v>0).length,r=S.rem,
- weak=Object.entries(S.tag).filter(e=>e[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
- $.innerHTML=`<header><h1>¡Hola! 👋</h1><div class="pill">🔥 ${st} jour${st>1?"s":""}</div></header>
- <div class="card"><b>Niveau :</b> ${S.lvl?LV[S.lvl]:"à évaluer"} · ${S.xp} XP
- ${S.lvl&&S.lvl<3?`<div class="bar"><i style="width:${Math.min(100,S.hist.filter(a=>a>=.8).length/3*100)}%"></i></div><span class="mut">Niveau suivant : 3 séries de suite à 80 % ou plus</span>`:""}</div>
- ${S.lvl&&S.last!==day()?`<div class="card">⏰ Pas encore révisé aujourd’hui !</div>`:""}
+ return out.map(i=>{const r=Math.random(),mx=mode==="x"||mode==="d"||mode==="v";return{it:i,m:i.t==="q"||i.tag==="Conjugaison"?"n":lo?mode:mx?(r<.6?"n":r<.8?"l":"o"):"n"}})}
+function home(){const N=NN(),d2=day(new Date(Date.now()-1728e5)),st=(S.last===day()||S.last===yest()||(S.last===d2&&S.freeze>0))?S.streak:0,
+ ne=Object.values(S.miss).filter(v=>v>0).length,nd=Object.values(S.due).filter(d=>d<=N).length,r=S.rem,g=S.goal,t=S.log[day()]||0,
+ weak=Object.entries(S.tag).filter(e=>e[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]),
+ wk=[6,5,4,3,2,1,0].map(k=>{const d=new Date(Date.now()-k*864e5);return[["D","L","M","M","J","V","S"][d.getDay()],S.log[day(d)]||0]}),mx=Math.max(g,...wk.map(x=>x[1])),
+ bt=(m,l,c)=>`<button class="alt" onclick="start('${m}')" ${c?"":"disabled"}>${l}</button>`;
+ $.innerHTML=`<header><h1>¡Hola! 👋</h1><div class="pill">🔥 ${st}${S.freeze?" · ❄️"+S.freeze:""}</div></header>
+ <div class="card"><b>Objectif du jour</b> : ${t} / ${g} exercices ${t>=g?"✅":""}<div class="bar"><i style="width:${Math.min(100,t/g*100)}%"></i></div>
+ <div class="wk">${wk.map(x=>`<div><i style="height:${Math.round(x[1]/mx*44)+2}px"></i><small>${x[0]}</small></div>`).join("")}</div>
+ <span class="mut">Niveau : ${S.lvl?LV[S.lvl]:"à évaluer"} · ${S.xp} XP · objectif <select onchange="S.goal=+this.value;save();home()">${[10,20,40,80].map(v=>`<option ${v===g?"selected":""}>${v}</option>`).join("")}</select><br>❄️ = jours de grâce : ta série survit à 1 jour manqué (1 gagné tous les 7 jours).</span></div>
+ ${S.lvl?`<button class="go" onclick="start('x')">▶️ Série mélangée</button>
+ <div class="row">${bt("r","🧠 Révisions ("+nd+")",nd)}${bt("e","🔁 Erreurs ("+ne+")",ne)}</div>
+ <div class="row">${bt("l","🎧 Écouter",1)}${bt("o","🗣️ Parler",1)}</div>
+ <div class="row">${bt("d","🦷 Dentaire",1)}${bt("v","📚 Vocabulaire",1)}</div>
+ <div class="row">${bt("c","🔤 Conjugaison",1)}${bt("k","🎬 Dialogues",1)}</div>
+ <button class="alt" onclick="nb()">📓 Carnet d’erreurs</button><button class="alt" onclick="start('t')">Refaire le mini-test</button><p class="mut">Autant de séries que tu veux. 🧠 = les exercices que le système te redemande au bon moment pour mémoriser.</p>`:`<p>Pour commencer, un mini-test de 10 questions pour trouver ton niveau.</p><button class="go" onclick="start('t')">Commencer le mini-test</button>`}
  ${weak.length?`<div class="card"><b>À renforcer</b> (prioritaire dans tes séries)<br>${weak.join(" · ")}</div>`:""}
- ${S.lvl?`<button class="go" onclick="start('x')">▶️ Série mélangée</button><div class="row"><button class="alt" onclick="start('l')">🎧 Écouter</button><button class="alt" onclick="start('o')">🗣️ Parler</button></div><button class="alt" onclick="start('e')" ${ne?"":"disabled"}>🔁 Mes erreurs (${ne})</button><button class="alt" onclick="start('d')">🦷 Spécial dentaire</button><button class="alt" onclick="start('t')">Refaire le mini-test</button><p class="mut">Autant de séries que tu veux par jour.</p>`:`<p>Pour commencer, un mini-test de 10 questions pour trouver ton niveau.</p><button class="go" onclick="start('t')">Commencer le mini-test</button>`}
  <div class="card"><b>🔔 Rappel quotidien</b><br><input id="rt" type="time" value="${r.t}"> <button class="alt" style="display:inline-block;width:auto" onclick="remOn()">${r.on?"Mettre à jour":"Activer"}</button><div class="mut">${r.on?"Activé à "+r.t+". ":""}${r.msg||""} Pour être sûre de ne rien rater, crée aussi un rappel quotidien dans l’app Rappels de ton téléphone.</div></div>
  <div class="card"><b>Ton parcours</b><ul><li>Maintenant : parler, faire les courses, comprendre les gens</li><li>1,5 an : niveau C1</li><li>2 ans : comprendre tes cours</li><li>3 ans : soigner des patients en clinique</li><li>5 ans : thèse en espagnol</li></ul></div>`}
 function start(mode){V={mode,i:0,ok:0,miss:[],lv:[0,0,0,0],test:mode==="t"};
@@ -112,7 +135,7 @@ function ex(){const{it,m}=V.list[V.i];V.done=false;V.ans=[];let b="",p=it.p,k={q
  const inp=`<input id="inp" autocomplete="off" autocapitalize="none" placeholder="${m==="l"?"Ce que tu as entendu…":"Écris ta phrase en espagnol…"}"><button class="go" onclick="chk()">Vérifier</button>`;
  if(m==="l"){k="Écoute, puis écris ce que tu entends";p="🎧 ¿Qué dice?";b=`<div class="row"><button class="alt" onclick="say(model(V.list[V.i].it))">🔊 Écouter</button><button class="alt" onclick="say(model(V.list[V.i].it),.5)">🐢 Lentement</button></div>`+inp;setTimeout(()=>say(model(it)),400)}
  else if(m==="o"){k="Dis-le à voix haute en espagnol";b=`<button class="go" onclick="listen()">🎤 Parler</button><div id="heard" class="mut"></div><p class="mut">Pas de micro ?</p><div class="row"><button class="alt" onclick="say(model(V.list[V.i].it))">🔊 Modèle</button><button class="alt" onclick="self(1)">✅ Dit</button><button class="alt" onclick="self(0)">❌ Raté</button></div>`}
- else if(it.t==="q"){V.opts=sh(it.o.map((t,j)=>({t,k:j})));b=V.opts.map((o,j)=>`<button class="opt" onclick="pickQ(${j})">${esc(o.t)}</button>`).join("")}
+ else if(it.t==="q"){V.opts=sh(it.o.map((t,j)=>({t,k:j})));if(it.au){k="Écoute le dialogue";p="🎧 "+it.p;setTimeout(()=>say(it.au),400)}b=(it.au?`<div class="row"><button class="alt" onclick="say(V.list[V.i].it.au)">🔊 Écouter</button><button class="alt" onclick="say(V.list[V.i].it.au,.55)">🐢 Lent</button></div>`:"")+V.opts.map((o,j)=>`<button class="opt" onclick="pickQ(${j})">${esc(o.t)}</button>`).join("")}
  else if(it.t==="b"){V.pool=sh([...it.a.split(" "),...it.x]);b=`<div id="ans" class="tray"></div><div id="pool" class="tray"></div><button class="go" onclick="chk()">Vérifier</button>`}
  else b=inp;
  $.innerHTML=`<div class="top"><button class="x" onclick="home()">✕</button><div class="bar"><i style="width:${V.i/V.list.length*100}%"></i></div></div><p class="kind">${k}</p><h2>${p}</h2>${b}<div id="fb"></div>`;
@@ -144,13 +167,13 @@ function self(ok){if(V.done)return;const it=V.list[V.i].it;fin(it,!!ok,"Modèle 
 function fin(it,ok,x){V.done=true;
  if(ok){S.ok[it.id]=(S.ok[it.id]||0)+1;S.miss[it.id]=Math.max(0,(S.miss[it.id]||0)-1);S.tag[it.tag]=Math.max(0,(S.tag[it.tag]||0)-.5);V.ok++;V.lv[it.l]++}
  else{S.miss[it.id]=(S.miss[it.id]||0)+1;S.tag[it.tag]=(S.tag[it.tag]||0)+1;V.miss.push(it.tag)}
- save();document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"¡Correcto! ✅":"Pas tout à fait ❌"}</b><p>${x}</p><p>💡 ${it.w}</p><button class="go" onclick="nx()">Continuer</button></div>`;
+ srs(it,ok);save();document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"¡Correcto! ✅":"Pas tout à fait ❌"}</b><p>${x}</p><p>💡 ${it.w}</p><button class="go" onclick="nx()">Continuer</button></div>`;
  if(V.list[V.i].m==="o")say(model(it))}
 function nx(){V.i++;V.i<V.list.length?ex():end()}
 function end(){const n=V.list.length,acc=V.ok/n;let m="";
  if(V.test){S.lvl=V.ok<=5?1:V.ok<=8?2:3;S.hist=[];m=`Niveau estimé : <b>${LV[S.lvl]}</b>. Tes exercices sont réglés dessus et s’ajusteront à tes erreurs.`}
  else{S.hist.push(acc);if(S.lvl<3&&S.hist.length>=3&&S.hist.slice(-3).every(a=>a>=.8)){S.lvl++;S.hist=[];m="🎉 Niveau supérieur : <b>"+LV[S.lvl]+"</b>"}}
- if(S.last!==day()){S.streak=S.last===yest()?S.streak+1:1;S.last=day()}
+ if(S.last!==day()){S.streak=S.last===yest()?S.streak+1:(S.last===day(new Date(Date.now()-1728e5))&&S.freeze>0?(S.freeze--,S.streak+1):1);if(S.streak%7===0)S.freeze=Math.min(2,S.freeze+1);S.last=day()}
  S.xp+=V.ok*10;save();syncCfg();const w=[...new Set(V.miss)],nm=V.test?"x":V.mode;
  $.innerHTML=`<h1>${V.ok} / ${n} 🎯</h1><p>+${V.ok*10} XP · 🔥 ${S.streak} jour${S.streak>1?"s":""} de suite</p><p>${m}</p>${w.length?`<div class="card"><b>À retravailler :</b> ${w.join(" · ")}<br><span class="mut">Ils reviendront plus souvent.</span></div>`:`<div class="card">Aucune erreur, bravo !</div>`}<button class="go" onclick="start('${nm}')">Encore une série</button><button class="alt" onclick="start('e')">🔁 Mes erreurs</button><button class="alt" onclick="home()">Accueil</button>`}
 async function syncCfg(){try{const c=await caches.open("cfg");await c.put("cfg",new Response(JSON.stringify({on:S.rem.on,t:S.rem.t,last:S.last})))}catch(e){}}
