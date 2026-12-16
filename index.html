@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Español – mon coach</title>
+<meta name="claude:search" content="Appli d’apprentissage de l’espagnol pour débutant : mini-test de niveau, construction de phrases, traductions, corrections expliquées, exercices adaptés aux erreurs, progression et série de jours. Vocabulaire du quotidien, des courses et du dentaire. Style Duolingo.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c8452c"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--fg:#1f2430;--mut:#6b7280;--card:#fff;--ac:#c8452c;--ok:#2f8f5b;--ko:#c0392b;--bd:#e6e0d6;--okbg:#e6f4ec;--kobg:#fbe9e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a21;--fg:#eceff4;--mut:#9aa3b2;--card:#232733;--ac:#ef7a5f;--ok:#5cc18a;--ko:#ef7b6c;--bd:#343a4a;--okbg:#1d3a2b;--kobg:#42231f}}
+:root[data-theme="dark"]{--bg:#171a21;--fg:#eceff4;--mut:#9aa3b2;--card:#232733;--ac:#ef7a5f;--ok:#5cc18a;--ko:#ef7b6c;--bd:#343a4a;--okbg:#1d3a2b;--kobg:#42231f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:26px;margin:8px 0}h2{font-size:22px;margin:6px 0 16px}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin:12px 0}
+.card ul{margin:6px 0 0;padding-left:20px}.mut,.kind{color:var(--mut);font-size:14px}
+.bar{background:var(--bd);border-radius:9px;height:10px;margin:8px 0;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.go,.alt{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;margin:10px 0}
+.go{background:var(--ac);color:#fff}.alt{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:2px solid var(--bd);border-radius:14px;padding:14px;margin:8px 0}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.top{display:flex;align-items:center;gap:10px}.x{background:none;border:0;color:var(--mut);font-size:20px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:2px dashed var(--bd);border-radius:14px;margin:10px 0}
+.tile{background:var(--card);color:var(--fg);border:2px solid var(--bd);border-radius:12px;padding:8px 12px}.tile.ghost{opacity:.3}
+input{width:100%;box-sizing:border-box;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--fg)}
+.fb{border-radius:16px;padding:14px 16px;margin-top:14px}.fb.ok{background:var(--okbg)}.fb.ko{background:var(--kobg)}.fb p{margin:6px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}input[type=time]{width:auto}button:disabled{opacity:.4}
+</style></head><body><div id="app"></div>
+<script>
+const I=[],LV=["","Débutant (A1)","Élémentaire (A2)","Intermédiaire (B1)"];
+const Q=(id,tag,l,p,o,c,w)=>I.push({id,t:"q",tag,l,p,o,c,w});
+const B=(id,tag,l,p,a,x,w,h)=>I.push({id,t:"b",tag,l,p,a,x,w,h});
+const T=(id,tag,l,p,a,w,h)=>I.push({id,t:"t",tag,l,p,a,w,h});
+Q("q1","Présentation",1,"Comment dit-on « Je m’appelle Louise » ?",["Me llamo Louise","Soy llamo Louise","Yo llamar Louise"],0,"On utilise le verbe réfléchi llamarse : me llamo, littéralement « je m’appelle ». Le verbe doit être conjugué, pas à l’infinitif.");
+B("b1","Ser / estar",1,"Je suis française.","soy francesa",["estoy","francés"],"Nationalité = identité → ser. Louise est une femme : francés devient francesa au féminin.",{estoy:"« estar » sert aux états temporaires et aux lieux. La nationalité est une identité → ser.",francés:"Au féminin, francés devient francesa."});
+Q("q2","Courses",1,"Pour demander le prix : « Combien ça coûte ? »",["¿Cuánto cuesta?","¿Cuántos cuesta?","¿Qué cuesta?"],0,"Cuánto reste au masculin singulier devant cuesta (une seule chose). Cuántos va avec un nom pluriel : ¿Cuántos años?");
+B("b2","Verbes",1,"J’habite à Málaga.","vivo en málaga",["a","vive","vivir"],"Je → vivo (vivir conjugué). Devant une ville, « à » se dit en.",{a:"Devant une ville, « à » se dit en.",vive:"vive = il/elle. Avec « je » → vivo.",vivir:"Infinitif : il faut conjuguer (je = -o)."});
+Q("q3","Verbes",1,"Comment dit-on « Je ne comprends pas » ?",["No entiendo","No entendo","Entiendo no"],0,"Entender change e→ie à la 1re personne (entiendo), et no se place juste avant le verbe.");
+Q("q4","Ser / estar",1,"Comment dit-on « Où est la pharmacie ? »",["¿Dónde está la farmacia?","¿Dónde es la farmacia?","¿Cuándo está la farmacia?"],0,"Pour situer un lieu on utilise estar : ¿Dónde está…? Dónde = où, cuándo = quand.");
+B("b3","Verbes",1,"J’ai vingt ans.","tengo veinte años",["soy","tiene","estoy"],"L’âge se dit avec tener (avoir) : tengo veinte años.",{soy:"En espagnol on « a » un âge : tener.",estoy:"En espagnol on « a » un âge : tener.",tiene:"tiene = il/elle. Avec « je » → tengo."});
+T("t1","Courses",1,"Je voudrais un kilo de tomates, s’il vous plaît.",["quisiera un kilo de tomates por favor","quiero un kilo de tomates por favor","querría un kilo de tomates por favor","me pone un kilo de tomates por favor"],"Quisiera = je voudrais (poli). Après une quantité on met « de » : un kilo de tomates.",[[/kilo tomates/,"Il manque « de » après la quantité : un kilo de tomates."],[/tomate\b/,"On achète des tomates : pluriel → tomates."],[/porfavor/,"Deux mots : por favor."]]);
+Q("q5","Genre",1,"Choisis l’article : ___ problema",["el","la","los"],0,"Les mots en -ma d’origine grecque sont masculins : el problema, el tema, el sistema.");
+T("t2","Verbes",1,"Je mange du pain.",["como pan","yo como pan"],"Pas d’article partitif : « du pain » = pan. Comer → como (je).",[[/\b(el|del|un) pan/,"Pas de « du / de l’ » en espagnol : on dit juste pan."],[/\bcomer\b/,"Il faut conjuguer : comer → como."]]);
+Q("q6","Ser / estar",2,"Complète : Hoy ___ cansada.",["estoy","soy","tengo"],0,"La fatigue est un état temporaire → estar : estoy cansada.");
+B("b4","Verbes",2,"Je vais à la clinique demain.","voy a la clínica mañana",["en","va","el"],"Aller = ir : voy (je). Avec un verbe de mouvement, « à » = a.",{en:"Avec un verbe de mouvement, « à » = a (en = dans/sur).",va:"va = il/elle. Avec « je » → voy.",el:"clínica est féminin → la clínica."});
+B("b5","Dentaire",2,"J’ai mal à la dent.","me duele el diente",["mi","duelo","dientes"],"Doler fonctionne comme « plaire » : c’est la dent qui fait mal → duele. Pour le corps : article, pas possessif.",{mi:"Pour le corps on met l’article : el diente.",duelo:"C’est la dent le sujet : duele (3e personne).",dientes:"Une seule dent → singulier."});
+Q("q7","Dentaire",2,"Que signifie « muela » ?",["molaire","gencive","langue"],0,"La muela = la molaire. Gencive = encía, langue = lengua. Vocabulaire clé pour tes cours !");
+Q("q8","Gustar",2,"Comment dit-on « J’aime les pommes » ?",["Me gustan las manzanas","Me gusta las manzanas","Gusto las manzanas"],0,"Gustar s’accorde avec ce qui plaît : las manzanas (pluriel) → gustan. Littéralement : « les pommes me plaisent ».");
+Q("q9","Passé",2,"Comment dit-on « Hier, j’ai mangé une paella » ?",["Ayer comí una paella","Ayer como una paella","Ayer he comer una paella"],0,"Avec ayer (passé terminé) on utilise le prétérit : comí. « He » demande un participe (comido), jamais l’infinitif.");
+B("b6","Heures & nombres",2,"Nous mangeons à deux heures.","comemos a las dos",["en","los","comen"],"Heures → article féminin pluriel : a las dos (seule exception : a la una).",{los:"hora est féminin : las dos.",en:"À + heure = a.",comen:"comen = ils/elles. Nous → comemos."});
+T("t3","Courses",2,"Je ne parle pas très bien espagnol.",["no hablo muy bien español","no hablo español muy bien"],"Hablar → hablo. « Bien » (adverbe) = bien ; bueno est un adjectif.",[[/muy bueno|muy buen\b/,"Bien (adverbe) = bien ; bueno est un adjectif."],[/\bhablar\b/,"Conjugue : hablar → hablo."],[/hablo no\b/,"no se place avant le verbe : no hablo."]]);
+T("t4","Santé",2,"J’ai mal à la tête.",["me duele la cabeza","tengo dolor de cabeza"],"Deux options : me duele la cabeza ou tengo dolor de cabeza.",[[/mi cabeza/,"Parties du corps : article (la cabeza), pas mi."]]);
+Q("q10","Subjonctif",3,"Comment dit-on « Je veux que tu m’expliques » ?",["Quiero que me expliques","Quiero que me explicas","Quiero que me explicar"],0,"Après querer que (volonté) → subjonctif : explicar donne expliques (-as → -es).");
+Q("q11","Subjonctif",3,"Comment dit-on « Si j’avais le temps, j’étudierais » ?",["Si tuviera tiempo, estudiaría","Si tendría tiempo, estudiaría","Si tengo tiempo, estudiaría"],0,"Après « si » irréel : subjonctif imparfait (tuviera) + conditionnel (estudiaría). Jamais de conditionnel après si.");
+B("b7","Dentaire",3,"Le patient a une carie.","el paciente tiene una caries",["carie","tienen","un"],"Caries est féminin, même au singulier : una caries. Tener : il/elle → tiene.",{carie:"Le mot est caries, même au singulier.",tienen:"Un seul patient → tiene.",un:"caries est féminin → una."});
+T("t5","Verbes",3,"Il faut que je révise pour l’examen.",["tengo que estudiar para el examen","tengo que repasar para el examen","debo estudiar para el examen","necesito estudiar para el examen","hay que estudiar para el examen"],"« Il faut que je » → tengo que + infinitif (obligation personnelle). Hay que = obligation générale.",[[/que estudie|que repase|que yo/,"Plus simple : tengo que + infinitif."]]);
+Q("q12","Dentaire",3,"Comment dit-on « une extraction » ?",["una extracción","una extracto","un extraccion"],0,"Les mots français en -tion donnent -ción en espagnol (féminin) : extracción, infección, anestesia…");
+const TEST=["q1","b1","q3","q4","q6","q8","b5","q10","q11","b7"];
+[["pommes","manzanas","las"],["oranges","naranjas","las"],["pommes de terre","patatas","las"],["carottes","zanahorias","las"],["fraises","fresas","las"],["tomates","tomates","los"],["poivrons","pimientos","los"],["champignons","champiñones","los"],["bananes","plátanos","los"],["œufs","huevos","los"]].forEach(([f,e,a],k)=>{
+ T("g1"+k,"Courses",1,`Je voudrais un kilo de ${f}, s’il vous plaît.`,[`quisiera un kilo de ${e} por favor`,`quiero un kilo de ${e} por favor`],"Quisiera = je voudrais (poli). Après une quantité on met « de ».",[[/kilo (?!de)/,"Il manque « de » après la quantité : un kilo de…"]]);
+ T("g2"+k,"Courses",1,`Combien coûtent les ${f} ?`,[`cuánto cuestan ${a} ${e}`],`Plusieurs produits → cuestan (pluriel). Ici l’article est « ${a} » : ${a} ${e}.`,[[/cuesta\b/,"Les produits sont pluriels : cuestan."]])});
+const K="esp1",$=document.getElementById("app"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;let S,V={};
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=Object.assign({lvl:0,streak:0,last:"",xp:0,miss:{},ok:{},tag:{},hist:[],rem:{on:false,t:"19:00",msg:""}},S||{});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const day=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const yest=()=>day(new Date(Date.now()-864e5));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g,"").replace(/\s+/g," ").trim();
+const bare=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const model=it=>it.t==="b"?it.a:it.t==="t"?it.a[0]:it.o[it.c];
+function say(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=r||.85;speechSynthesis.speak(u)}catch(e){}}
+function pick(n,mode){const e=mode==="e";let out=[],pool=I.filter(i=>i.l<=(e?3:S.lvl)&&(e?(S.miss[i.id]||0)>0:mode==="x"||i.t!=="q")).map(i=>({i,w:Math.max(.3,(i.l===S.lvl?2:1)+4*(S.miss[i.id]||0)+2*(S.tag[i.tag]||0)-Math.min(2,S.ok[i.id]||0))}));
+ while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((a,x)=>a+x.w,0),k=0;while(k<pool.length-1&&(r-=pool[k].w)>0)k++;out.push(pool.splice(k,1)[0].i)}
+ return out.map(i=>{const r=Math.random();return{it:i,m:i.t==="q"?"n":mode==="l"||mode==="o"?mode:mode==="x"?(r<.6?"n":r<.8?"l":"o"):"n"}})}
+function home(){const st=(S.last===day()||S.last===yest())?S.streak:0,ne=Object.values(S.miss).filter(v=>v>0).length,r=S.rem,
+ weak=Object.entries(S.tag).filter(e=>e[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+ $.innerHTML=`<header><h1>¡Hola! 👋</h1><div class="pill">🔥 ${st} jour${st>1?"s":""}</div></header>
+ <div class="card"><b>Niveau :</b> ${S.lvl?LV[S.lvl]:"à évaluer"} · ${S.xp} XP
+ ${S.lvl&&S.lvl<3?`<div class="bar"><i style="width:${Math.min(100,S.hist.filter(a=>a>=.8).length/3*100)}%"></i></div><span class="mut">Niveau suivant : 3 séries de suite à 80 % ou plus</span>`:""}</div>
+ ${S.lvl&&S.last!==day()?`<div class="card">⏰ Pas encore révisé aujourd’hui !</div>`:""}
+ ${weak.length?`<div class="card"><b>À renforcer</b> (prioritaire dans tes séries)<br>${weak.join(" · ")}</div>`:""}
+ ${S.lvl?`<button class="go" onclick="start('x')">▶️ Série mélangée</button><div class="row"><button class="alt" onclick="start('l')">🎧 Écouter</button><button class="alt" onclick="start('o')">🗣️ Parler</button></div><button class="alt" onclick="start('e')" ${ne?"":"disabled"}>🔁 Mes erreurs (${ne})</button><button class="alt" onclick="start('t')">Refaire le mini-test</button><p class="mut">Autant de séries que tu veux par jour.</p>`:`<p>Pour commencer, un mini-test de 10 questions pour trouver ton niveau.</p><button class="go" onclick="start('t')">Commencer le mini-test</button>`}
+ <div class="card"><b>🔔 Rappel quotidien</b><br><input id="rt" type="time" value="${r.t}"> <button class="alt" style="display:inline-block;width:auto" onclick="remOn()">${r.on?"Mettre à jour":"Activer"}</button><div class="mut">${r.on?"Activé à "+r.t+". ":""}${r.msg||""} Pour être sûre de ne rien rater, crée aussi un rappel quotidien dans l’app Rappels de ton téléphone.</div></div>
+ <div class="card"><b>Ton parcours</b><ul><li>Maintenant : parler, faire les courses, comprendre les gens</li><li>1,5 an : niveau C1</li><li>2 ans : comprendre tes cours</li><li>3 ans : soigner des patients en clinique</li><li>5 ans : thèse en espagnol</li></ul></div>`}
+function start(mode){V={mode,i:0,ok:0,miss:[],lv:[0,0,0,0],test:mode==="t"};
+ V.list=V.test?TEST.map(id=>({it:I.find(x=>x.id===id),m:"n"})):pick(mode==="e"?10:8,mode);if(!V.list.length)return home();ex()}
+function ex(){const{it,m}=V.list[V.i];V.done=false;V.ans=[];let b="",p=it.p,k={q:"Choisis la bonne réponse",b:"Construis la phrase",t:"Traduis en espagnol"}[it.t];
+ const inp=`<input id="inp" autocomplete="off" autocapitalize="none" placeholder="${m==="l"?"Ce que tu as entendu…":"Écris ta phrase en espagnol…"}"><button class="go" onclick="chk()">Vérifier</button>`;
+ if(m==="l"){k="Écoute, puis écris ce que tu entends";p="🎧 ¿Qué dice?";b=`<div class="row"><button class="alt" onclick="say(model(V.list[V.i].it))">🔊 Écouter</button><button class="alt" onclick="say(model(V.list[V.i].it),.5)">🐢 Lentement</button></div>`+inp;setTimeout(()=>say(model(it)),400)}
+ else if(m==="o"){k="Dis-le à voix haute en espagnol";b=`<button class="go" onclick="listen()">🎤 Parler</button><div id="heard" class="mut"></div><p class="mut">Pas de micro ?</p><div class="row"><button class="alt" onclick="say(model(V.list[V.i].it))">🔊 Modèle</button><button class="alt" onclick="self(1)">✅ Dit</button><button class="alt" onclick="self(0)">❌ Raté</button></div>`}
+ else if(it.t==="q"){V.opts=sh(it.o.map((t,j)=>({t,k:j})));b=V.opts.map((o,j)=>`<button class="opt" onclick="pickQ(${j})">${esc(o.t)}</button>`).join("")}
+ else if(it.t==="b"){V.pool=sh([...it.a.split(" "),...it.x]);b=`<div id="ans" class="tray"></div><div id="pool" class="tray"></div><button class="go" onclick="chk()">Vérifier</button>`}
+ else b=inp;
+ $.innerHTML=`<div class="top"><button class="x" onclick="home()">✕</button><div class="bar"><i style="width:${V.i/V.list.length*100}%"></i></div></div><p class="kind">${k}</p><h2>${p}</h2>${b}<div id="fb"></div>`;
+ if(it.t==="b"&&m==="n")drawT()}
+function drawT(){document.getElementById("ans").innerHTML=V.ans.map(i=>`<button class="tile" onclick="tt(${i})">${V.pool[i]}</button>`).join("")||`<span class="mut">Touche les mots dans l’ordre</span>`;
+ document.getElementById("pool").innerHTML=V.pool.map((w,i)=>V.ans.includes(i)?`<button class="tile ghost" disabled>${w}</button>`:`<button class="tile" onclick="tt(${i})">${w}</button>`).join("")}
+function tt(i){if(V.done)return;const k=V.ans.indexOf(i);k<0?V.ans.push(i):V.ans.splice(k,1);drawT()}
+function pickQ(k){if(V.done)return;const it=V.list[V.i].it,ok=V.opts[k].k===it.c;
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(V.opts[j].k===it.c)b.classList.add("ok");else if(j===k)b.classList.add("ko")});
+ fin(it,ok,ok?"":"Bonne réponse : <b>"+esc(it.o[it.c])+"</b>")}
+function chk(){if(V.done)return;const{it,m}=V.list[V.i];let ok,x="";
+ if(it.t==="b"&&m==="n"){const w=V.ans.map(i=>V.pool[i]);if(!w.length)return;ok=norm(w.join(" "))===norm(it.a);
+  if(!ok){const bad=w.find(t=>it.h[t]);x=(bad?"⚠️ "+it.h[bad]+"<br>":[...w].sort().join()===it.a.split(" ").sort().join()?"⚠️ Bons mots, mauvais ordre.<br>":"")+"Bonne réponse : <b>"+it.a+"</b>"}}
+ else{const u=document.getElementById("inp").value;if(!u.trim())return;const acc=it.t==="b"?[it.a]:it.a,n=norm(u);ok=acc.some(a=>norm(a)===n);
+  if(!ok&&acc.some(a=>bare(a)===bare(u))){ok=true;x="⚠️ Attention aux accents et au ñ : <b>"+acc.find(a=>bare(a)===bare(u))+"</b>"}
+  else if(!ok){const h=Array.isArray(it.h)&&it.h.find(h=>h[0].test(n));x=(h?"⚠️ "+h[1]+"<br>":"")+"Modèle : <b>"+acc[0]+"</b>"+(acc.length>1?" (aussi : "+acc.slice(1).join(" / ")+")":"")}
+  if(m==="l")x+=(x?"<br>":"")+"Ça veut dire : « "+it.p+" »"}
+ fin(it,ok,x)}
+function listen(){if(V.done)return;const h=document.getElementById("heard");
+ if(!SR){h.textContent="Reconnaissance vocale indisponible ici : utilise les boutons ci-dessous.";return}
+ const r=new SR(),it=V.list[V.i].it;r.lang="es-ES";r.maxAlternatives=3;h.textContent="🎙️ Je t’écoute…";
+ r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript),acc=it.t==="b"?[it.a]:it.a;
+  const ok=alts.some(a=>acc.some(m=>{const x=bare(a),y=bare(m);return lev(x,y)<=1+(y.length/14|0)}));
+  fin(it,ok,"Je t’ai entendu : <b>"+esc(alts[0])+"</b><br>Modèle : <b>"+esc(model(it))+"</b>")};
+ r.onerror=()=>{h.textContent="Micro indisponible ou refusé. Utilise les boutons ci-dessous."};
+ r.onend=()=>{if(!V.done&&h.textContent.startsWith("🎙️"))h.textContent="Rien entendu, réessaie."};
+ try{r.start()}catch(e){}}
+function self(ok){if(V.done)return;const it=V.list[V.i].it;fin(it,!!ok,"Modèle : <b>"+esc(model(it))+"</b>")}
+function fin(it,ok,x){V.done=true;
+ if(ok){S.ok[it.id]=(S.ok[it.id]||0)+1;S.miss[it.id]=Math.max(0,(S.miss[it.id]||0)-1);S.tag[it.tag]=Math.max(0,(S.tag[it.tag]||0)-.5);V.ok++;V.lv[it.l]++}
+ else{S.miss[it.id]=(S.miss[it.id]||0)+1;S.tag[it.tag]=(S.tag[it.tag]||0)+1;V.miss.push(it.tag)}
+ save();document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"¡Correcto! ✅":"Pas tout à fait ❌"}</b><p>${x}</p><p>💡 ${it.w}</p><button class="go" onclick="nx()">Continuer</button></div>`;
+ if(V.list[V.i].m==="o")say(model(it))}
+function nx(){V.i++;V.i<V.list.length?ex():end()}
+function end(){const n=V.list.length,acc=V.ok/n;let m="";
+ if(V.test){S.lvl=V.ok<=5?1:V.ok<=8?2:3;S.hist=[];m=`Niveau estimé : <b>${LV[S.lvl]}</b>. Tes exercices sont réglés dessus et s’ajusteront à tes erreurs.`}
+ else{S.hist.push(acc);if(S.lvl<3&&S.hist.length>=3&&S.hist.slice(-3).every(a=>a>=.8)){S.lvl++;S.hist=[];m="🎉 Niveau supérieur : <b>"+LV[S.lvl]+"</b>"}}
+ if(S.last!==day()){S.streak=S.last===yest()?S.streak+1:1;S.last=day()}
+ S.xp+=V.ok*10;save();syncCfg();const w=[...new Set(V.miss)],nm=V.test?"x":V.mode;
+ $.innerHTML=`<h1>${V.ok} / ${n} 🎯</h1><p>+${V.ok*10} XP · 🔥 ${S.streak} jour${S.streak>1?"s":""} de suite</p><p>${m}</p>${w.length?`<div class="card"><b>À retravailler :</b> ${w.join(" · ")}<br><span class="mut">Ils reviendront plus souvent.</span></div>`:`<div class="card">Aucune erreur, bravo !</div>`}<button class="go" onclick="start('${nm}')">Encore une série</button><button class="alt" onclick="start('e')">🔁 Mes erreurs</button><button class="alt" onclick="home()">Accueil</button>`}
+async function syncCfg(){try{const c=await caches.open("cfg");await c.put("cfg",new Response(JSON.stringify({on:S.rem.on,t:S.rem.t,last:S.last})))}catch(e){}}
+async function remOn(){S.rem.t=document.getElementById("rt").value||"19:00";S.rem.msg="";
+ if(!("Notification" in window)){S.rem.msg="Notifications indisponibles ici.";save();return home()}
+ S.rem.on=(await Notification.requestPermission())==="granted";
+ if(S.rem.on){try{const reg=await navigator.serviceWorker.ready;if("periodicSync" in reg)await reg.periodicSync.register("daily",{minInterval:12*36e5});else S.rem.msg="Ton téléphone ne permet pas le rappel en arrière-plan : tu seras notifiée quand tu ouvres l’appli."}catch(e){S.rem.msg="Rappel en arrière-plan non disponible : notification à l’ouverture de l’appli."}}
+ else S.rem.msg="Notifications refusées.";
+ save();syncCfg();home()}
+function remCheck(){if(!S.rem.on||!("Notification" in window)||Notification.permission!=="granted"||S.last===day())return;
+ const[h,m]=S.rem.t.split(":"),n=new Date();if(n.getHours()*60+n.getMinutes()>=h*60+ +m)navigator.serviceWorker.ready.then(r=>r.showNotification("¡Hora de español! 🇪🇸",{body:"Ta série du jour t’attend.",icon:"icon-192.png",tag:"daily"}))}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)remCheck()});
+home();syncCfg();remCheck();
+</script></body></html>
